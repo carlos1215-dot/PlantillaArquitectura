@@ -1,0 +1,756 @@
+:root {
+    --app-primary: #4f46e5;
+    --app-primary-dark: #4338ca;
+    --app-primary-soft: rgba(79, 70, 229, 0.10);
+    --app-primary-softer: rgba(79, 70, 229, 0.06);
+    --app-bg: #f6f7fb;
+    --app-surface: #ffffff;
+    --app-surface-soft: #f9fafb;
+    --app-border: #e5e7eb;
+    --app-text: #111827;
+    --app-text-muted: #6b7280;
+    --app-radius-sm: 0.5rem;
+    --app-radius-md: 0.75rem;
+    --app-radius-lg: 1rem;
+    --app-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --app-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+    --app-shadow-lg: 0 18px 45px rgba(15, 23, 42, 0.14);
+    --app-transition: 160ms ease-in-out;
+}
+
+/* =========================
+   Base
+   ========================= */
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+    background: var(--app-bg);
+    color: var(--app-text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+}
+
+a {
+    transition: color var(--app-transition), background-color var(--app-transition);
+}
+
+.app-layout {
+    min-height: 100vh;
+    background: var(--app-bg);
+}
+
+.rz-layout,
+.rz-header,
+.rz-body,
+.top-header,
+.top-header-content {
+    overflow: visible !important;
+}
+
+/* =========================
+   Header
+   ========================= */
+
+.top-header {
+    position: relative;
+    z-index: 1000;
+    height: 68px;
+    padding: 0 1.5rem;
+    border-bottom: 1px solid var(--app-border);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--app-shadow-sm);
+}
+
+.top-header-content {
+    width: 100%;
+    height: 100%;
+}
+
+.top-header-left {
+    min-width: 0;
+}
+
+.top-header-right {
+    margin-left: auto;
+}
+
+/* =========================
+   Brand
+   ========================= */
+
+.header-brand-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.header-brand {
+    color: var(--app-text);
+    padding: 0.35rem 0.5rem;
+    border-radius: var(--app-radius-md);
+    transition: background-color var(--app-transition), transform var(--app-transition);
+}
+
+    .header-brand:hover {
+        background: var(--app-primary-softer);
+        transform: translateY(-1px);
+    }
+
+.header-brand-icon {
+    font-size: 1.8rem;
+    color: var(--app-primary);
+}
+
+.header-brand-text {
+    min-width: 0;
+}
+
+.header-app-title {
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--app-text);
+}
+
+.header-app-subtitle {
+    color: var(--app-text-muted);
+    opacity: 1;
+}
+
+/* =========================
+   Sidebar toggle
+   ========================= */
+
+.sidebar-toggle-button,
+.top-header .rz-sidebar-toggle {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: var(--app-radius-md) !important;
+    color: var(--app-text-muted);
+    transition: background-color var(--app-transition), color var(--app-transition), transform var(--app-transition);
+}
+
+    .sidebar-toggle-button:hover,
+    .top-header .rz-sidebar-toggle:hover {
+        background: var(--app-primary-soft) !important;
+        color: var(--app-primary) !important;
+        transform: translateY(-1px);
+    }
+
+/* =========================
+   Radzen ProfileMenu
+   ========================= */
+
+.profile-menu-wrapper {
+    position: relative;
+    z-index: 5000;
+    overflow: visible !important;
+}
+
+    /* Contenedor del RadzenProfileMenu */
+    .profile-menu-wrapper .app-user-profile-menu,
+    .profile-menu-wrapper .header-profile-menu,
+    .profile-menu-wrapper .rz-profile-menu {
+        position: relative !important;
+        z-index: 5000 !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 999px !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+        /*
+   Botón visible del ProfileMenu.
+   Cubrimos las variantes habituales que Radzen puede generar.
+*/
+        .profile-menu-wrapper .app-user-profile-menu > button,
+        .profile-menu-wrapper .app-user-profile-menu > a,
+        .profile-menu-wrapper .app-user-profile-menu > .rz-button,
+        .profile-menu-wrapper .app-user-profile-menu > .rz-profile-menu-button,
+        .profile-menu-wrapper .app-user-profile-menu .rz-profile-menu-button,
+        .profile-menu-wrapper .app-user-profile-menu .rz-button,
+        .profile-menu-wrapper .app-user-profile-menu .rz-menuitem-link,
+        .profile-menu-wrapper .header-profile-menu > button,
+        .profile-menu-wrapper .header-profile-menu > a,
+        .profile-menu-wrapper .header-profile-menu > .rz-button,
+        .profile-menu-wrapper .header-profile-menu > .rz-profile-menu-button,
+        .profile-menu-wrapper .header-profile-menu .rz-profile-menu-button,
+        .profile-menu-wrapper .header-profile-menu .rz-button,
+        .profile-menu-wrapper .header-profile-menu .rz-menuitem-link {
+            min-height: 46px !important;
+            padding: 0.55rem 1rem !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 0.5rem !important;
+            border: none !important;
+            border-radius: 999px !important;
+            background: linear-gradient(135deg, var(--app-primary), var(--app-primary-dark)) !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28) !important;
+            text-decoration: none !important;
+            cursor: pointer !important;
+            overflow: hidden !important;
+            transition: transform var(--app-transition), box-shadow var(--app-transition), filter var(--app-transition) !important;
+        }
+
+            .profile-menu-wrapper .app-user-profile-menu > button:hover,
+            .profile-menu-wrapper .app-user-profile-menu > a:hover,
+            .profile-menu-wrapper .app-user-profile-menu > .rz-button:hover,
+            .profile-menu-wrapper .app-user-profile-menu > .rz-profile-menu-button:hover,
+            .profile-menu-wrapper .app-user-profile-menu .rz-profile-menu-button:hover,
+            .profile-menu-wrapper .app-user-profile-menu .rz-button:hover,
+            .profile-menu-wrapper .app-user-profile-menu .rz-menuitem-link:hover,
+            .profile-menu-wrapper .header-profile-menu > button:hover,
+            .profile-menu-wrapper .header-profile-menu > a:hover,
+            .profile-menu-wrapper .header-profile-menu > .rz-button:hover,
+            .profile-menu-wrapper .header-profile-menu > .rz-profile-menu-button:hover,
+            .profile-menu-wrapper .header-profile-menu .rz-profile-menu-button:hover,
+            .profile-menu-wrapper .header-profile-menu .rz-button:hover,
+            .profile-menu-wrapper .header-profile-menu .rz-menuitem-link:hover {
+                transform: translateY(-1px) !important;
+                filter: brightness(1.04) !important;
+                box-shadow: 0 10px 24px rgba(79, 70, 229, 0.34) !important;
+            }
+
+        /* Caja interna del botón */
+        .profile-menu-wrapper .app-user-profile-menu .rz-button-box,
+        .profile-menu-wrapper .app-user-profile-menu .rz-menuitem-content,
+        .profile-menu-wrapper .app-user-profile-menu .rz-navigation-item-wrapper,
+        .profile-menu-wrapper .header-profile-menu .rz-button-box,
+        .profile-menu-wrapper .header-profile-menu .rz-menuitem-content,
+        .profile-menu-wrapper .header-profile-menu .rz-navigation-item-wrapper {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 0.5rem !important;
+            border-radius: 999px !important;
+            color: #ffffff !important;
+        }
+
+/* Contenido de nuestro template */
+.header-user-content {
+    padding: 0 !important;
+    color: #ffffff !important;
+}
+
+.header-user-icon,
+.header-user-name {
+    color: #ffffff !important;
+}
+
+.header-user-icon {
+    font-size: 1.55rem;
+}
+
+.header-user-name {
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* Iconos/flecha que añade Radzen */
+.profile-menu-wrapper .app-user-profile-menu .rzi,
+.profile-menu-wrapper .app-user-profile-menu .rz-icon,
+.profile-menu-wrapper .app-user-profile-menu .rz-menu-toggler,
+.profile-menu-wrapper .app-user-profile-menu .rz-profile-menu-toggler,
+.profile-menu-wrapper .header-profile-menu .rzi,
+.profile-menu-wrapper .header-profile-menu .rz-icon,
+.profile-menu-wrapper .header-profile-menu .rz-menu-toggler,
+.profile-menu-wrapper .header-profile-menu .rz-profile-menu-toggler {
+    color: #ffffff !important;
+}
+
+/* Popup / dropdown */
+.rz-popup,
+.rz-menu-popup,
+.rz-profile-menu-list {
+    z-index: 6000 !important;
+}
+
+.rz-profile-menu-list,
+.app-user-profile-menu .rz-profile-menu-list,
+.header-profile-menu .rz-profile-menu-list {
+    min-width: 220px !important;
+    padding: 0.35rem !important;
+    background: #ffffff !important;
+    border: 1px solid var(--app-border) !important;
+    border-radius: var(--app-radius-md) !important;
+    box-shadow: var(--app-shadow-lg) !important;
+    overflow: hidden !important;
+}
+
+    /* Items del desplegable */
+    .rz-profile-menu-list .rz-menuitem,
+    .rz-profile-menu-list .rz-menuitem-link {
+        border-radius: var(--app-radius-sm) !important;
+        color: var(--app-text) !important;
+        background: transparent !important;
+        font-weight: 600 !important;
+        transition: background-color var(--app-transition), color var(--app-transition), transform var(--app-transition) !important;
+    }
+
+    .rz-profile-menu-list .rz-menuitem-link {
+        padding: 0.65rem 0.75rem !important;
+    }
+
+        .rz-profile-menu-list .rz-menuitem:hover,
+        .rz-profile-menu-list .rz-menuitem-link:hover {
+            background: var(--app-primary-soft) !important;
+            color: var(--app-primary) !important;
+            transform: translateX(2px) !important;
+        }
+
+    .rz-profile-menu-list .rz-menuitem-icon,
+    .rz-profile-menu-list .rz-icon {
+        color: var(--app-text-muted) !important;
+    }
+
+    .rz-profile-menu-list .rz-menuitem-link:hover .rz-menuitem-icon,
+    .rz-profile-menu-list .rz-menuitem-link:hover .rz-icon {
+        color: var(--app-primary) !important;
+    }
+
+/* Menús contextuales generales */
+.rz-context-menu {
+    border-radius: var(--app-radius-md) !important;
+    border: 1px solid var(--app-border) !important;
+    box-shadow: var(--app-shadow-md) !important;
+    overflow: hidden;
+}
+
+/* =========================
+   Sidebar
+   ========================= */
+
+.app-sidebar {
+    width: 260px;
+    border-right: 1px solid var(--app-border);
+    background: var(--app-surface);
+    box-shadow: 3px 0 14px rgba(15, 23, 42, 0.04);
+}
+
+.sidebar-header {
+    padding: 1.1rem 1rem 0.5rem 1rem;
+}
+
+.sidebar-title {
+    font-weight: 800;
+    color: var(--app-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+}
+
+.sidebar-menu {
+    padding: 0.6rem;
+}
+
+.app-sidebar .rz-panel-menu {
+    background: transparent;
+    border: none;
+}
+
+    .app-sidebar .rz-panel-menu .rz-navigation-item {
+        margin-bottom: 0.25rem;
+    }
+
+    .app-sidebar .rz-panel-menu .rz-navigation-item-link {
+        min-height: 44px;
+        padding: 0.75rem 0.9rem;
+        border-radius: var(--app-radius-md);
+        color: var(--app-text);
+        font-weight: 600;
+        transition: background-color var(--app-transition), color var(--app-transition), transform var(--app-transition), box-shadow var(--app-transition);
+    }
+
+        .app-sidebar .rz-panel-menu .rz-navigation-item-link:hover {
+            background: var(--app-primary-soft) !important;
+            color: var(--app-primary) !important;
+            transform: translateX(3px);
+        }
+
+            .app-sidebar .rz-panel-menu .rz-navigation-item-link:hover .rz-navigation-item-icon,
+            .app-sidebar .rz-panel-menu .rz-navigation-item-link:hover .rz-navigation-item-text,
+            .app-sidebar .rz-panel-menu .rz-navigation-item-link:hover .rz-panel-menu-icon {
+                color: var(--app-primary) !important;
+            }
+
+.app-sidebar .rz-navigation-item-icon,
+.app-sidebar .rz-panel-menu-icon {
+    color: var(--app-text-muted);
+    font-size: 1.25rem;
+    transition: color var(--app-transition);
+}
+
+.app-sidebar .rz-navigation-item-text {
+    color: inherit;
+}
+
+/* Item activo */
+.app-sidebar .rz-navigation-item-wrapper-active,
+.app-sidebar .rz-state-active,
+.app-sidebar .rz-navigation-item-link.active {
+    background: var(--app-primary-soft) !important;
+    border-radius: var(--app-radius-md);
+}
+
+    .app-sidebar .rz-navigation-item-wrapper-active > .rz-navigation-item-link,
+    .app-sidebar .rz-state-active > .rz-navigation-item-link,
+    .app-sidebar .rz-navigation-item-link.active {
+        color: var(--app-primary) !important;
+        font-weight: 800;
+    }
+
+    .app-sidebar .rz-navigation-item-wrapper-active .rz-navigation-item-icon,
+    .app-sidebar .rz-state-active .rz-navigation-item-icon {
+        color: var(--app-primary) !important;
+    }
+
+/* Submenús */
+.app-sidebar .rz-panel-menu .rz-navigation-menu {
+    margin: 0.25rem 0 0.35rem 0.75rem;
+    padding-left: 0.5rem;
+    border-left: 2px solid var(--app-border);
+}
+
+    .app-sidebar .rz-panel-menu .rz-navigation-menu .rz-navigation-item-link {
+        min-height: 38px;
+        font-size: 0.92rem;
+        font-weight: 500;
+    }
+
+/* =========================
+   Body / contenido
+   ========================= */
+
+.app-body {
+    background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.05), transparent 32rem), var(--app-bg);
+}
+
+.main-content {
+    padding: 2rem;
+}
+
+    .main-content h1,
+    .main-content .rz-text-h1,
+    .main-content .rz-text-h2,
+    .main-content .rz-text-h3 {
+        letter-spacing: -0.04em;
+    }
+
+.rz-card {
+    border-radius: var(--app-radius-lg) !important;
+    border: 1px solid var(--app-border) !important;
+    box-shadow: var(--app-shadow-sm) !important;
+    background: var(--app-surface) !important;
+}
+
+/* =========================
+   Botones genéricos
+   ========================= */
+
+.rz-button {
+    border-radius: var(--app-radius-md) !important;
+    font-weight: 700 !important;
+    transition: transform var(--app-transition), box-shadow var(--app-transition), background-color var(--app-transition), border-color var(--app-transition), color var(--app-transition), filter var(--app-transition);
+}
+
+    .rz-button:hover {
+        transform: translateY(-1px);
+    }
+
+    /* Primary */
+    .rz-button.rz-primary,
+    .rz-button-primary,
+    .rz-primary {
+        background: linear-gradient(135deg, var(--app-primary), var(--app-primary-dark)) !important;
+        border-color: transparent !important;
+        color: #ffffff !important;
+        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.22);
+    }
+
+        .rz-button.rz-primary:hover,
+        .rz-button-primary:hover,
+        .rz-primary:hover {
+            filter: brightness(1.04);
+            box-shadow: 0 10px 24px rgba(79, 70, 229, 0.30);
+        }
+
+    /* Secondary */
+    .rz-button.rz-secondary,
+    .rz-button-secondary {
+        background: var(--app-surface) !important;
+        border: 1px solid var(--app-border) !important;
+        color: var(--app-text) !important;
+    }
+
+        .rz-button.rz-secondary:hover,
+        .rz-button-secondary:hover {
+            background: var(--app-primary-soft) !important;
+            border-color: rgba(79, 70, 229, 0.22) !important;
+            color: var(--app-primary) !important;
+        }
+
+    .rz-button:not(.rz-primary):not(.rz-secondary):hover {
+        box-shadow: var(--app-shadow-sm);
+    }
+
+/* =========================
+   Inputs / formularios
+   ========================= */
+
+.rz-inputtext,
+.rz-dropdown,
+.rz-numeric,
+.rz-datepicker,
+.rz-textarea {
+    border-radius: var(--app-radius-md) !important;
+}
+
+    .rz-inputtext:focus,
+    .rz-dropdown:focus-within,
+    .rz-numeric:focus-within,
+    .rz-datepicker:focus-within,
+    .rz-textarea:focus {
+        border-color: var(--app-primary) !important;
+        box-shadow: 0 0 0 3px var(--app-primary-soft) !important;
+    }
+
+/* =========================
+   Footer
+   ========================= */
+
+.app-footer {
+    padding: 0.85rem 1.5rem;
+    border-top: 1px solid var(--app-border);
+    background: var(--app-surface);
+    color: var(--app-text-muted);
+}
+
+.footer-content {
+    width: 100%;
+}
+
+.footer-copyright {
+    color: var(--app-text-muted);
+}
+
+.footer-links {
+    color: var(--app-text-muted);
+}
+
+.app-footer a,
+.footer-link {
+    color: var(--app-text-muted);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .app-footer a:hover,
+    .footer-link:hover {
+        color: var(--app-primary);
+    }
+
+/* =========================
+   Responsive
+   ========================= */
+
+@media (max-width: 768px) {
+    .top-header {
+        padding: 0 1rem;
+    }
+
+    .header-app-subtitle {
+        display: none;
+    }
+
+    .header-user-name {
+        display: none;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+
+    .app-sidebar {
+        width: 230px;
+    }
+
+    .app-footer {
+        padding: 0.75rem 1rem;
+    }
+
+    .footer-content {
+        gap: 0.75rem;
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+}
+
+
+/* =========================
+   Radzen ProfileMenu - visible pill fix
+   ========================= */
+
+.profile-menu-wrapper {
+    position: relative;
+    z-index: 7000;
+    overflow: visible !important;
+}
+
+    /* Contenedor principal del ProfileMenu */
+    .profile-menu-wrapper .app-user-profile-menu,
+    .profile-menu-wrapper .app-user-profile-menu.rz-profile-menu {
+        position: relative !important;
+        z-index: 7000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        list-style: none !important;
+    }
+
+        /* Li principal que genera Radzen */
+        .profile-menu-wrapper .app-user-profile-menu > li {
+            margin: 0 !important;
+            padding: 0 !important;
+            list-style: none !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+            /* Enlace/botón principal generado por Radzen */
+            .profile-menu-wrapper .app-user-profile-menu > li > a,
+            .profile-menu-wrapper .app-user-profile-menu > li > .rz-menuitem-link,
+            .profile-menu-wrapper .app-user-profile-menu > a,
+            .profile-menu-wrapper .app-user-profile-menu > .rz-menuitem-link,
+            .profile-menu-wrapper .app-user-profile-menu > .rz-button,
+            .profile-menu-wrapper .app-user-profile-menu > .rz-profile-menu-button {
+                min-height: auto !important;
+                padding: 0 !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                color: inherit !important;
+                text-decoration: none !important;
+                overflow: visible !important;
+            }
+
+                /* Quitamos la flecha automática de Radzen si la añade fuera del template */
+                .profile-menu-wrapper .app-user-profile-menu > li > a > .rz-menu-toggler,
+                .profile-menu-wrapper .app-user-profile-menu > li > a > .rz-profile-menu-toggler,
+                .profile-menu-wrapper .app-user-profile-menu > li > a > i.rzi,
+                .profile-menu-wrapper .app-user-profile-menu > li > .rz-menuitem-link > .rz-menu-toggler,
+                .profile-menu-wrapper .app-user-profile-menu > li > .rz-menuitem-link > .rz-profile-menu-toggler,
+                .profile-menu-wrapper .app-user-profile-menu > li > .rz-menuitem-link > i.rzi {
+                    display: none !important;
+                }
+
+/* Botón visual real */
+.app-user-pill {
+    min-height: 46px;
+    padding: 0.55rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--app-primary), var(--app-primary-dark));
+    color: #ffffff;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    cursor: pointer;
+    user-select: none;
+    transition: transform var(--app-transition), box-shadow var(--app-transition), filter var(--app-transition);
+}
+
+.profile-menu-wrapper .app-user-profile-menu > li > a:hover .app-user-pill,
+.profile-menu-wrapper .app-user-profile-menu > li > .rz-menuitem-link:hover .app-user-pill,
+.profile-menu-wrapper .app-user-profile-menu > a:hover .app-user-pill,
+.profile-menu-wrapper .app-user-profile-menu > .rz-menuitem-link:hover .app-user-pill {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.34);
+}
+
+.app-user-pill-icon,
+.app-user-pill-name,
+.app-user-pill-arrow {
+    color: #ffffff !important;
+}
+
+.app-user-pill-icon {
+    font-size: 1.55rem;
+}
+
+.app-user-pill-name {
+    font-weight: 800;
+}
+
+.app-user-pill-arrow {
+    font-size: 1.25rem;
+    opacity: 0.9;
+}
+
+/* Popup global */
+.rz-popup,
+.rz-menu-popup,
+.rz-profile-menu-list {
+    z-index: 8000 !important;
+}
+
+/* Dropdown del RadzenProfileMenu */
+.rz-profile-menu-list {
+    min-width: 220px !important;
+    padding: 0.4rem !important;
+    background: #ffffff !important;
+    border: 1px solid var(--app-border) !important;
+    border-radius: var(--app-radius-md) !important;
+    box-shadow: var(--app-shadow-lg) !important;
+    overflow: hidden !important;
+}
+
+    /* Items del desplegable */
+    .rz-profile-menu-list .rz-menuitem,
+    .rz-profile-menu-list .rz-menuitem-link {
+        border-radius: var(--app-radius-sm) !important;
+        background: transparent !important;
+        color: var(--app-text) !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        transition: background-color var(--app-transition), color var(--app-transition), transform var(--app-transition) !important;
+    }
+
+    .rz-profile-menu-list .rz-menuitem-link {
+        padding: 0.65rem 0.75rem !important;
+    }
+
+        .rz-profile-menu-list .rz-menuitem:hover,
+        .rz-profile-menu-list .rz-menuitem-link:hover {
+            background: var(--app-primary-soft) !important;
+            color: var(--app-primary) !important;
+            transform: translateX(2px) !important;
+        }
+
+    .rz-profile-menu-list .rz-menuitem-icon,
+    .rz-profile-menu-list .rz-icon,
+    .rz-profile-menu-list .rzi {
+        color: var(--app-text-muted) !important;
+    }
+
+    .rz-profile-menu-list .rz-menuitem-link:hover .rz-menuitem-icon,
+    .rz-profile-menu-list .rz-menuitem-link:hover .rz-icon,
+    .rz-profile-menu-list .rz-menuitem-link:hover .rzi {
+        color: var(--app-primary) !important;
+    }

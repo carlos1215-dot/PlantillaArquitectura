@@ -1,0 +1,35 @@
+<Solution>
+  <Folder Name="/0.1 SolutionFiles/">
+    <File Path="../README.md" />
+  </Folder>
+  <Folder Name="/0.2 Test/">
+    <Project Path="Fuentes/PlantillaArquitectura.Backend.Test.Arquitecture/PlantillaArquitectura.Backend.Test.Arquitecture.csproj" />
+    <Project Path="Fuentes/PlantillaArquitectura.Backend.Test.Integration/PlantillaArquitectura.Backend.Test.Integration.csproj" />
+    <Project Path="Fuentes/PlantillaArquitectura.Backend.Test.Unit/PlantillaArquitectura.Backend.Test.Unit.csproj" />
+    <Project Path="Fuentes/PlantillaArquitectura.FrontEnd.Test.Arquitecture/PlantillaArquitectura.FrontEnd.Test.Arquitecture.csproj" />
+    <Project Path="Fuentes/PlantillaArquitectura.FrontEnd.Test.Integration/PlantillaArquitectura.FrontEnd.Test.Integration.csproj" />
+    <Project Path="Fuentes/PlantillaArquitectura.FrontEnd.Test.Unit/PlantillaArquitectura.FrontEnd.Test.Unit.csproj" />
+  </Folder>
+  <Folder Name="/0.3 CompositionRoot/">
+    <Project Path="Fuentes/PlantillaArquitectura.Backend.CompositionRoot/PlantillaArquitectura.Backend.CompositionRoot.csproj" />
+    <Project Path="Fuentes/PlantillaArquitectura.FrontEnd.CompositionRoot/PlantillaArquitectura.FrontEnd.CompositionRoot.csproj" />
+  </Folder>
+  <Folder Name="/0.4 GlobalResources/">
+    <Project Path="Fuentes/PlantillaArquitectura.Backend.GlobalResources/PlantillaArquitectura.Backend.GlobalResources.csproj" />
+    <Project Path="Fuentes/PlantillaArquitectura.FrontEnd.GlobalResources/PlantillaArquitectura.FrontEnd.GlobalResources.csproj" />
+  </Folder>
+  <Folder Name="/1.0 Domain/">
+    <Project Path="Fuentes/PlantillaArquitectura.Backend.Domain/PlantillaArquitectura.Backend.Domain.csproj" />
+  </Folder>
+  <Folder Name="/2.0 Application/">
+    <Project Path="Fuentes/PlantillaArquitectura.Backend.Application/PlantillaArquitectura.Backend.Application.csproj" />
+    <Project Path="Fuentes/PlantillaArquitectura.FrontEnd.Application/PlantillaArquitectura.FrontEnd.Application.csproj" />
+  </Folder>
+  <Folder Name="/3.0 Infrastructure/">
+    <Project Path="Fuentes/PlantillaArquitectura.Backend.Infrastructure/PlantillaArquitectura.Backend.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/4.0 Presentation/">
+    <Project Path="Fuentes/PlantillaArquitectura.Backend.API/PlantillaArquitectura.Backend.API.csproj" />
+    <Project Path="Fuentes/PlantillaArquitectura.FrontEnd.UI.Intranet/PlantillaArquitectura.FrontEnd.UI.Intranet.csproj" />
+  </Folder>
+</Solution>

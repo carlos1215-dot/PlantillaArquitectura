@@ -1,0 +1,16 @@
+﻿@inject NavigationManager Navigation
+@using System.Globalization
+
+<RadzenDropDown Value="@((string?)null)"
+                Data="@FilteredOptions"
+                TValue="string"
+                ValueProperty="Code"
+                TextProperty="Label"
+                Placeholder="@CurrentLabel"
+                class="lang-dropdown"
+                AllowClear="false"
+                Change="@OnCultureChange">
+    <Template Context="option">
+        <span class="lang-option-other">@option.Label</span>
+    </Template>
+</RadzenDropDown>

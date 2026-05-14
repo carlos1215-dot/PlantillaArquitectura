@@ -1,0 +1,172 @@
+@inherits LayoutComponentBase
+
+<RadzenLayout class="app-layout">
+
+    <RadzenHeader class="top-header">
+        <RadzenStack Orientation="Orientation.Horizontal"
+                     AlignItems="AlignItems.Center"
+                     JustifyContent="JustifyContent.SpaceBetween"
+                     class="top-header-content">
+
+            <RadzenStack Orientation="Orientation.Horizontal"
+                         AlignItems="AlignItems.Center"
+                         Gap="1rem"
+                         class="top-header-left">
+
+                <RadzenSidebarToggle Click="@ToggleSidebar"
+                                     class="sidebar-toggle-button" />
+
+                <RadzenLink Path="/"
+                            class="header-brand-link">
+
+                    <RadzenStack Orientation="Orientation.Horizontal"
+                                 AlignItems="AlignItems.Center"
+                                 Gap="0.75rem"
+                                 class="header-brand">
+
+                        <RadzenIcon Icon="dashboard"
+                                    class="header-brand-icon" />
+
+                        <RadzenStack Gap="0"
+                                     class="header-brand-text">
+
+                            <RadzenText Text="Plantilla Arquitectura"
+                                        TextStyle="TextStyle.H6"
+                                        class="header-app-title" />
+
+                            <RadzenText Text="Aplicación base"
+                                        TextStyle="TextStyle.Caption"
+                                        class="header-app-subtitle" />
+
+                        </RadzenStack>
+                    </RadzenStack>
+                </RadzenLink>
+            </RadzenStack>
+
+            <RadzenStack Orientation="Orientation.Horizontal"
+                         AlignItems="AlignItems.Center"
+                         JustifyContent="JustifyContent.End"
+                         Gap="1rem"
+                         class="top-header-right">
+
+                <div class="profile-menu-wrapper">
+                    <RadzenProfileMenu class="app-user-profile-menu">
+                        <Template>
+                            <div class="app-user-pill">
+                                <RadzenIcon Icon="account_circle"
+                                            class="app-user-pill-icon" />
+
+                                <span class="app-user-pill-name">Usuario</span>
+
+                                <RadzenIcon Icon="keyboard_arrow_down"
+                                            class="app-user-pill-arrow" />
+                            </div>
+                        </Template>
+
+                        <ChildContent>
+                            <RadzenProfileMenuItem Text="Mi perfil"
+                                                   Icon="person" />
+
+                            <RadzenProfileMenuItem Text="Configuración"
+                                                   Icon="settings" />
+
+                            <RadzenProfileMenuItem Text="Cerrar sesión"
+                                                   Icon="logout" />
+                        </ChildContent>
+                    </RadzenProfileMenu>
+                </div>
+
+            </RadzenStack>
+
+        </RadzenStack>
+    </RadzenHeader>
+
+    <RadzenSidebar @bind-Expanded="@sidebarExpanded"
+                   class="app-sidebar">
+
+        <RadzenStack class="sidebar-header">
+            <RadzenText Text="Menú principal"
+                        TextStyle="TextStyle.Caption"
+                        class="sidebar-title" />
+        </RadzenStack>
+
+        <RadzenPanelMenu class="sidebar-menu">
+
+            <RadzenPanelMenuItem Text="Inicio"
+                                 Icon="home"
+                                 Path="/" />
+
+            <RadzenPanelMenuItem Text="Búsqueda"
+                                 Icon="search"
+                                 Path="/busqueda" />
+
+            <RadzenPanelMenuItem Text="Gestión"
+                                 Icon="folder"
+                                 Path="/gestion" />
+
+            <RadzenPanelMenuItem Text="Administración"
+                                 Icon="admin_panel_settings">
+
+                <RadzenPanelMenuItem Text="Usuarios"
+                                     Icon="group"
+                                     Path="/usuarios" />
+
+                <RadzenPanelMenuItem Text="Configuración"
+                                     Icon="settings"
+                                     Path="/configuracion" />
+
+            </RadzenPanelMenuItem>
+
+        </RadzenPanelMenu>
+    </RadzenSidebar>
+
+    <RadzenBody class="app-body">
+        <main class="main-content">
+            @Body
+        </main>
+    </RadzenBody>
+
+    <RadzenFooter class="app-footer">
+        <RadzenStack Orientation="Orientation.Horizontal"
+                     AlignItems="AlignItems.Center"
+                     JustifyContent="JustifyContent.SpaceBetween"
+                     class="footer-content">
+
+            <RadzenText Text="@($"© {DateTime.Now.Year} - Plantilla Arquitectura")"
+                        TextStyle="TextStyle.Caption"
+                        class="footer-copyright" />
+
+            <RadzenStack Orientation="Orientation.Horizontal"
+                         AlignItems="AlignItems.Center"
+                         Gap="1rem"
+                         class="footer-links">
+
+                <RadzenLink Text="Ayuda"
+                            Path="/ayuda"
+                            class="footer-link" />
+
+                <RadzenLink Text="Contacto"
+                            Path="/contacto"
+                            class="footer-link" />
+
+                <RadzenLink Text="Aviso legal"
+                            Path="/aviso-legal"
+                            class="footer-link" />
+
+            </RadzenStack>
+        </RadzenStack>
+    </RadzenFooter>
+
+</RadzenLayout>
+
+<RadzenDialog />
+<RadzenNotification />
+
+@code {
+    private bool sidebarExpanded = true;
+
+    private void ToggleSidebar()
+    {
+        sidebarExpanded = !sidebarExpanded;
+    }
+}

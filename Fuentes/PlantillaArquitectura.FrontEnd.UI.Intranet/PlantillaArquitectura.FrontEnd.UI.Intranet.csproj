@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>13</LangVersion>
+  </PropertyGroup>
+	<PropertyGroup>
+
+		    <CETCompat Condition="'$(Configuration)' == 'Debug'">false</CETCompat>
+
+	</PropertyGroup>
+	<ItemGroup>
+	  <Compile Remove="Components\**" />
+	  <Content Remove="Components\**" />
+	  <EmbeddedResource Remove="Components\**" />
+	  <None Remove="Components\**" />
+	</ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Radzen.Blazor" Version="7.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PlantillaArquitectura.Backend.GlobalResources\PlantillaArquitectura.Backend.GlobalResources.csproj" />
+    <ProjectReference Include="..\PlantillaArquitectura.FrontEnd.Application\PlantillaArquitectura.FrontEnd.Application.csproj" />
+    <ProjectReference Include="..\PlantillaArquitectura.FrontEnd.CompositionRoot\PlantillaArquitectura.FrontEnd.CompositionRoot.csproj" />
+    <ProjectReference Include="..\PlantillaArquitectura.FrontEnd.GlobalResources\PlantillaArquitectura.FrontEnd.GlobalResources.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\images\" />
+  </ItemGroup>
+
+</Project>
+

@@ -1,0 +1,14 @@
+@inherits ErrorBoundary
+
+@if (CurrentException is not null)
+{
+    <div class="alert alert-danger" role="alert">
+        <h4>Ha ocurrido un error</h4>
+        <p>@CurrentException.Message</p>
+        <button class="btn btn-outline-danger" @onclick="Recover">Reintentar</button>
+    </div>
+}
+else
+{
+    @ChildContent
+}
